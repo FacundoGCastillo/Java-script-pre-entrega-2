@@ -1,4 +1,4 @@
-
+// representa las zapatillas de la tienda y permite gestionar su stock
 class Zapatilla {
     constructor(nombre, marca, precio, stock) {
         this.nombre = nombre
@@ -17,7 +17,7 @@ class Zapatilla {
     }
 }
 
-
+// Creación de los productos de la tienda
 const nike = new Zapatilla("Nike Air Force", "Nike", 120000, 5)
 
 const adidas = new Zapatilla("Adidas Campus", "Adidas", 150000, 8)
@@ -26,30 +26,26 @@ const jordan = new Zapatilla("Jordan Retro 4", "Jordan", 250000, 3)
 
 
 
-function saludar(nombre) {
-    console.log("Bienvenido " + nombre)
-}
-
-const nombre = prompt ("cual es tu nombre?")
-saludar (nombre)
+const nombre = prompt("¿Cuál es tu nombre?")
+console.log("Bienvenido " + nombre)
 
 let total = 0
 
-const zapatillasDisponibles = [
-    "nike air force",
-    "adidas campus",
-    "jordan retro 4",
-    "nike dunk",
-    "adidas samba"
-]
+// Arrays que almacenan los productos disponibles y las compras del usuario
+const carrito = []
+const zapatillasDisponibles = [nike, adidas, jordan]
 
-zapatillasDisponibles.push("new balance 550")
-const zapatillasEliminada = zapatillasDisponibles.pop()
-console.log ("se ah eliminado la zapatilla " + zapatillasEliminada) 
 
-const zapatillaBuscada = prompt ("Que zapas buscas?")
-if (zapatillasDisponibles.includes(zapatillaBuscada)) {
-    const posicion = zapatillasDisponibles.indexOf(zapatillaBuscada)
+// Búsqueda de zapatillas según el nombre ingresado por el usuario
+const zapatillaBuscada = prompt("¿Qué zapas buscás?") || ""
+const zapatillaEncontrada = zapatillaBuscada.trim()
+    ? zapatillasDisponibles.find(
+        zapatilla => zapatilla.nombre.toLowerCase().includes(zapatillaBuscada.trim().toLowerCase())
+    )
+    : undefined
+if (zapatillaEncontrada) {
+
+const posicion = zapatillasDisponibles.indexOf(zapatillaEncontrada)
 
     console.log ("la zapatilla " + zapatillaBuscada + " esta disponible")
     console.log ("se encuentra en el indice: " + posicion)
@@ -59,83 +55,94 @@ else {
     console.log ("la zapatilla " + zapatillaBuscada + " no esta disponible")
 }
 
-zapatillasDisponibles.splice(3, 1, "new balance 550")
-console.log ("catalogo actualizado")
 
-
+// Funciones para mostrar productos, procesar compras y calcular el total
 function mostrarZapatillas (lista) {
     console.log ("zapatillas disponibles")
 
     for (const zapatilla of lista) {
-        console.log ("producto: " + zapatilla)
+    console.log("producto: " + zapatilla.nombre + " - $" + zapatilla.precio)
     }
     console.log ("total de productos: " + lista.length)
 }
 
 mostrarZapatillas(zapatillasDisponibles)
 
-const calcularTotal = function (total, precio) {
-    return total + precio
-}
+const calcularTotal = (total, precio) => total + precio
 
-const mostrarTotal = (total) => {
-    console.log ("el total de tu compra es: $" + total)
-}
 
-let continuar = "si"
-while (continuar === "si") {
 
-    let opcion = prompt (
-    "Elegi una zapatilla:\n" +
-    "1 - Nike Air Force\n" + 
-    "2 - Adidas Campus\n" +
-    "3- Jordan Retro 4"
-)
-
-    switch (opcion) {
-
-case "1":
-    if (nike.stock > 0) {
-        nike.vender()
-        total = calcularTotal(total, nike.precio)
-        console.log("Nike Air Force agregado al carrito")
+function comprarZapatilla(zapatilla) {
+    if (zapatilla.stock > 0) {
+        zapatilla.vender()
+        carrito.push(zapatilla)
+        total = calcularTotal(total, zapatilla.precio)
+        console.log(zapatilla.nombre + " agregado al carrito")
     } else {
         console.log("No hay stock disponible")
     }
+}
+
+function finalizarCompra() {
+    console.log("Productos comprados:")
+
+    for (const zapatilla of carrito) {
+        console.log(zapatilla.nombre + " - $" + zapatilla.precio)
+    }
+
+    console.log("El total de tu compra es: $" + total)
+
+    for (const zapatilla of zapatillasDisponibles) {
+        console.log("Stock final de " + zapatilla.nombre + ": " + zapatilla.stock)
+    }
+
+    console.log("Gracias por tu compra " + nombre)
+}
+
+function mostrarMenu() {
+    return prompt(
+        "Elegí una zapatilla:\n" +
+        "1 - Nike Air Force\n" +
+        "2 - Adidas Campus\n" +
+        "3 - Jordan Retro 4"
+    )
+}
+
+// Menú principal que permite comprar zapatillas y continuar o finalizar
+let continuar = "si"
+while (continuar === "si") {
+
+const opcion = mostrarMenu()
+
+if (opcion === null) {
+    finalizarCompra()
     break
+}
+
+switch (opcion) {
+    case "1":
+        comprarZapatilla(nike)
+        break
 
     case "2":
-        if (adidas.stock > 0) {
-            adidas.vender()
-            total = calcularTotal (total, adidas.precio)
-            console.log ("Adidas Campus agragada al carrito")
-        } else {
-            console.log ("No hay stock disponible")
-        }
+        comprarZapatilla(adidas)
         break
 
     case "3":
-        if (jordan.stock > 0) {
-            jordan.vender()
-            total = calcularTotal (total, jordan.precio)
-            console.log ("Jordan retro fue agregada al carrito")
-        } else {
-            console.log ("No hay stock disponible")
-        }
+        comprarZapatilla(jordan)
         break
 
     default:
-    console.log ("Producto no disponible")
+    console.log("Producto no disponible")
+    continue
 }
-continuar = prompt ("desea continuar comprando? si/no")
+
+
+continuar = (prompt("¿Desea continuar comprando? si/no") || "no").trim().toLowerCase()
+
 if (continuar === "si") {
-    console.log ("Continuemos comprando")
-}
-else {
-    mostrarTotal(total)
-    console.log("Stock final de Nike: " + nike.stock)
-    console.log("Stock final de Adidas: " + adidas.stock)
-    console.log("Stock final de Jordan: " + jordan.stock)
-    console.log ("Gracias por tu compra " + nombre)
+    console.log("Continuemos comprando")
+} else {
+    finalizarCompra()
 }
 }
