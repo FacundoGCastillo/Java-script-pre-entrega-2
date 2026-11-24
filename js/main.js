@@ -1,166 +1,89 @@
-
+// representa las zapatillas de la tienda y permite gestionar su stock
 class Zapatilla {
-    constructor(nombre, marca, precio, stock) {
-        this.nombre = nombre
-        this.marca = marca
-        this.precio = precio
-        this.stock = stock
-    }
+  constructor(nombre, marca, precio, stock) {
+    this.nombre = nombre;
+    this.marca = marca;
+    this.precio = precio;
+    this.stock = stock;
+  }
+}
+// Creación de los productos de la tienda
+const nike = new Zapatilla("Nike Air Force", "Nike", 120000, 5);
 
-    vender() {
-        if (this.stock > 0) {
-            this.stock--
-            console.log("Venta realizada: " + this.nombre)
-        } else {
-            console.log("No hay stock de " + this.nombre)
-        }
-    }
+const adidas = new Zapatilla("Adidas Campus", "Adidas", 150000, 8);
+
+const jordan = new Zapatilla("Jordan Retro 4", "Jordan", 250000, 3);
+
+// Arrays que almacenan los productos disponibles y las compras del usuario
+const zapatillasDisponibles = [nike, adidas, jordan];
+
+// Selección de elementos del HTML mediante el DOM
+const formulario = document.getElementById("formulario-productos");
+const inputNombre = document.getElementById("nombre");
+const inputPrecio = document.getElementById("precio");
+const contenedorProductos = document.getElementById("contenedor-productos");
+const mensaje = document.getElementById("mensaje");
+const buscador = document.getElementById("buscador");
+
+
+
+function mostrarZapatillas() {
+  const textoBuscado = buscador.value.trim().toLowerCase();
+
+  const lista = zapatillasDisponibles.filter((zapatilla) =>
+    zapatilla.nombre.toLowerCase().includes(textoBuscado)
+  );
+
+  contenedorProductos.innerHTML = "";
+
+  lista.forEach((zapatilla) => {
+  const indice = zapatillasDisponibles.indexOf(zapatilla);
+    contenedorProductos.innerHTML += `
+      <div class="articulo">
+        <h3>${zapatilla.nombre}</h3>
+        <p>Marca: ${zapatilla.marca}</p>
+        <p>Precio: $${zapatilla.precio}</p>
+        <p>Stock: ${zapatilla.stock}</p>
+        <button class="btn-eliminar" data-indice="${indice}">Eliminar</button>
+      </div>
+    `;
+  });
 }
 
 
-const nike = new Zapatilla("Nike Air Force", "Nike", 120000, 5)
+mostrarZapatillas();
 
-const adidas = new Zapatilla("Adidas Campus", "Adidas", 150000, 8)
+formulario.addEventListener("submit", function (evento) {
+  evento.preventDefault();
 
-const jordan = new Zapatilla("Jordan Retro 4", "Jordan", 250000, 3)
+  const nombre = inputNombre.value.trim();
+  const precio = Number(inputPrecio.value);
+  const nuevaZapatilla = new Zapatilla(nombre, "Sin especificar", precio, 1);
 
-
-const zapatillas = [nike, adidas, jordan]
-
-let total = 0
-
-const calcularTotal = (total, precio) => total + precio
-
-const buscarZapatilla = () => {
-    const nombreBuscado = prompt("¿Qué zapatilla querés buscar?")
-
-    const resultadoBusqueda = zapatillas.find(
-        zapatilla => zapatilla.nombre.toLowerCase() === nombreBuscado.trim().toLowerCase()
-    )
-
-    if (resultadoBusqueda !== undefined) {
-        console.log("Zapatilla encontrada:", resultadoBusqueda)
-    } else {
-        console.log("No encontramos esa zapatilla")
-    }
-}
+  zapatillasDisponibles.push(nuevaZapatilla);
+  mostrarZapatillas();
 
 
-const buscarPorPresupuesto = () => {
-    const presupuesto = Number(prompt("¿Cuánto dinero tenés para gastar?"))
+formulario.reset();
+mensaje.textContent = "¡Zapatilla agregada correctamente!";
 
-    const zapatillasPorPresupuesto = zapatillas.filter(
-        zapatilla => zapatilla.precio <= presupuesto && zapatilla.stock > 0
-    )
+});
 
-    console.log("Zapatillas dentro de tu presupuesto:", zapatillasPorPresupuesto)
-}
+contenedorProductos.addEventListener("click", function (evento) {
+const botonEliminar = evento.target.closest(".btn-eliminar");
+if (botonEliminar) {
+  const indice = Number(botonEliminar.dataset.indice);
 
+    zapatillasDisponibles.splice(indice, 1);
 
-const mostrarPreciosTransferencia = () => {
-    const preciosTransferencia = zapatillas.map(zapatilla => ({
-        nombre: zapatilla.nombre,
-        precioOriginal: zapatilla.precio,
-        precioTransferencia: zapatilla.precio * 0.80
-    }))
+    mostrarZapatillas();
 
-    console.log("Precios con descuento:", preciosTransferencia)
-}
-
-const venderProducto = (zapatilla) => {
-    if (zapatilla.stock > 0) {
-        zapatilla.vender()
-        total = calcularTotal(total, zapatilla.precio)
-        console.log(zapatilla.nombre + " agregada al carrito")
-    } else {
-        console.log("No hay stock disponible")
-    }
-}
+    mensaje.textContent = "¡Zapatilla eliminada correctamente!";
+  }
+});
 
 
-const comprarZapatillas = () => {
-    
-let continuar = "si"
-while (continuar === "si") {
-
-    let opcion = prompt (
-    "Elegi una zapatilla:\n" +
-    "1 - Nike Air Force\n" + 
-    "2 - Adidas Campus\n" +
-    "3- Jordan Retro 4"
-)
-
-switch (opcion) {
-    case "1":
-        venderProducto(nike)
-        break
-
-    case "2":
-        venderProducto(adidas)
-        break
-
-    case "3":
-        venderProducto(jordan)
-        break
-
-    default:
-        console.log("Producto no disponible")
-}
-
-
-continuar = prompt ("desea continuar comprando? si/no")
-if (continuar === "si") {
-    console.log ("Continuemos comprando")
-}
-else {
-    console.log("El total de tu compra es: $" + total)
-    console.log("Stock final de Nike: " + nike.stock)
-    console.log("Stock final de Adidas: " + adidas.stock)
-    console.log("Stock final de Jordan: " + jordan.stock)
-    console.log("Gracias por tu compra " + nombre)
-}
-}
-}
-
-
-const nombre = prompt("¿Cuál es tu nombre?")
-console.log("Bienvenido " + nombre)
-
-
-const opcionMenu = prompt(
-    "BIENVENIDO A NUEVE MUNDOS\n" +
-    "¿Qué querés hacer?\n" +
-    "1 - Buscar una zapatilla\n" +
-    "2 - Buscar por presupuesto\n" +
-    "3 - Ver precios con descuento\n" +
-    "4 - Comprar zapatillas\n" +
-    "5 - Salir"
-)
-
-switch (opcionMenu) {
-
-    case "1":
-        buscarZapatilla()
-        break
-
-    case "2":
-        buscarPorPresupuesto()
-        break
-
-    case "3":
-        mostrarPreciosTransferencia()
-        break
-
-    case "4":
-        comprarZapatillas()
-        break
-
-    case "5":
-        console.log("Gracias por visitar Nueve Mundos")
-        break
-
-    default:
-        console.log("Opción incorrecta")
-}
-
+buscador.addEventListener("input", function () {
+  mostrarZapatillas();
+});
 
