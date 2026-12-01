@@ -15,7 +15,13 @@ const adidas = new Zapatilla("Adidas Campus", "Adidas", 150000, 8);
 const jordan = new Zapatilla("Jordan Retro 4", "Jordan", 250000, 3);
 
 // Arrays que almacenan los productos disponibles y las compras del usuario
-const zapatillasDisponibles = [nike, adidas, jordan];
+const zapatillasDisponibles = JSON.parse(
+  localStorage.getItem("zapatillas"),
+) ?? [nike, adidas, jordan];
+
+function guardarZapatillas() {
+  localStorage.setItem("zapatillas", JSON.stringify(zapatillasDisponibles));
+}
 
 // Selección de elementos del HTML mediante el DOM
 const formulario = document.getElementById("formulario-productos");
@@ -25,31 +31,33 @@ const contenedorProductos = document.getElementById("contenedor-productos");
 const mensaje = document.getElementById("mensaje");
 const buscador = document.getElementById("buscador");
 
-
-
 function mostrarZapatillas() {
   const textoBuscado = buscador.value.trim().toLowerCase();
 
   const lista = zapatillasDisponibles.filter((zapatilla) =>
-    zapatilla.nombre.toLowerCase().includes(textoBuscado)
+    zapatilla.nombre.toLowerCase().includes(textoBuscado),
   );
 
   contenedorProductos.innerHTML = "";
 
   lista.forEach((zapatilla) => {
-  const indice = zapatillasDisponibles.indexOf(zapatilla);
+    const { nombre, marca, precio, stock } = zapatilla;
+
+    const indice = zapatillasDisponibles.indexOf(zapatilla);
+    const estado = stock > 0 ? "Disponible" : "Agotado";
+
     contenedorProductos.innerHTML += `
       <div class="articulo">
-        <h3>${zapatilla.nombre}</h3>
-        <p>Marca: ${zapatilla.marca}</p>
-        <p>Precio: $${zapatilla.precio}</p>
-        <p>Stock: ${zapatilla.stock}</p>
+        <h3>${nombre}</h3>
+        <p>Marca: ${marca}</p>
+        <p>Precio: $${precio}</p>
+        <p>Stock: ${stock}</p>
+        <p>Estado: ${estado}</p>
         <button class="btn-eliminar" data-indice="${indice}">Eliminar</button>
       </div>
     `;
   });
 }
-
 
 mostrarZapatillas();
 
@@ -61,29 +69,23 @@ formulario.addEventListener("submit", function (evento) {
   const nuevaZapatilla = new Zapatilla(nombre, "Sin especificar", precio, 1);
 
   zapatillasDisponibles.push(nuevaZapatilla);
+  guardarZapatillas();
   mostrarZapatillas();
 
-
-formulario.reset();
-mensaje.textContent = "¡Zapatilla agregada correctamente!";
-
+  formulario.reset();
+  mensaje.textContent = "¡Zapatilla agregada correctamente!";
 });
 
 contenedorProductos.addEventListener("click", function (evento) {
-const botonEliminar = evento.target.closest(".btn-eliminar");
-if (botonEliminar) {
-  const indice = Number(botonEliminar.dataset.indice);
+  const botonEliminar = evento.target.closest(".btn-eliminar");
+
+  if (botonEliminar) {
+    const indice = Number(botonEliminar.dataset.indice);
 
     zapatillasDisponibles.splice(indice, 1);
-
+    guardarZapatillas();
     mostrarZapatillas();
 
     mensaje.textContent = "¡Zapatilla eliminada correctamente!";
   }
 });
-
-
-buscador.addEventListener("input", function () {
-  mostrarZapatillas();
-});
-

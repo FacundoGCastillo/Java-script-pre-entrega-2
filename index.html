@@ -1,53 +1,63 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nueve Mundos | Tienda de zapatillas</title>
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style.css" />
     <script defer src="./js/main.js"></script>
-</head>
-<body>
-
+  </head>
+  <body>
     <header>
-        <img class="logo" src="./img/banner.jpeg" alt="Banner Nueve Mundos">
-        <h1>NUEVE MUNDOS</h1>
+      <img class="logo" src="./img/banner.jpeg" alt="Banner Nueve Mundos" />
+      <h1>NUEVE MUNDOS</h1>
     </header>
 
     <main>
+      <section class="seccion-formulario">
+        <h2>AGREGAR ZAPATILLAS</h2>
 
-        <section class="seccion-formulario">
-    <h2>AGREGAR ZAPATILLAS</h2>
+        <form id="formulario-productos">
+          <label for="nombre">Nombre de la zapatilla</label>
+          <input
+            type="text"
+            id="nombre"
+            placeholder="Ej: Nike Air Max"
+            required
+          />
 
-    <form id="formulario-productos">
-        <label for="nombre">Nombre de la zapatilla</label>
-        <input type="text" id="nombre" placeholder="Ej: Nike Air Max" required>
+          <label for="precio">Precio</label>
+          <input
+            type="number"
+            id="precio"
+            placeholder="Ej: 150000"
+            min="1"
+            required
+          />
 
-        <label for="precio">Precio</label>
-        <input type="number" id="precio" placeholder="Ej: 150000" min="1" required>
+          <button type="submit">Agregar producto</button>
+        </form>
 
-<button type="submit">Agregar producto</button>
+        <p id="mensaje" aria-live="polite"></p>
+      </section>
 
-    </form>
+      <section class="seccion-productos">
+        <h2>ZAPATILLAS DISPONIBLES</h2>
 
-    <p id="mensaje" aria-live="polite"></p>
-</section>
+        <label for="buscador">Buscar zapatillas</label>
+        <input
+          type="text"
+          id="buscador"
+          placeholder="Ej: Nike, Adidas, Jordan"
+        />
 
-
-<section class="seccion-productos">
-    <h2>ZAPATILLAS DISPONIBLES</h2>
-
-    <div id="contenedor-productos"></div>
-</section>
-
-
+        <div id="contenedor-productos"></div>
+      </section>
     </main>
 
     <footer>
-        <img src="./img/nmundos.png" alt="Logo Nueve Mundos">
-        <p>TU ESTILO TU MUNDO</p>
+      <img src="./img/nmundos.png" alt="Logo Nueve Mundos" />
+      <p>TU ESTILO TU MUNDO</p>
     </footer>
-
-</body>
+  </body>
 </html>
