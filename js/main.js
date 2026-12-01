@@ -14,14 +14,12 @@ const adidas = new Zapatilla("Adidas Campus", "Adidas", 150000, 8);
 
 const jordan = new Zapatilla("Jordan Retro 4", "Jordan", 250000, 3);
 
-// Arrays que almacenan los productos disponibles y las compras del usuario
-const zapatillasDisponibles = JSON.parse(
-  localStorage.getItem("zapatillas"),
-) ?? [nike, adidas, jordan];
+// Array que almacena las zapatillas disponibles
+let zapatillasDisponibles = [nike, adidas, jordan];
 
-function guardarZapatillas() {
+const guardarZapatillas = () => {
   localStorage.setItem("zapatillas", JSON.stringify(zapatillasDisponibles));
-}
+};
 
 // Selección de elementos del HTML mediante el DOM
 const formulario = document.getElementById("formulario-productos");
@@ -31,7 +29,29 @@ const contenedorProductos = document.getElementById("contenedor-productos");
 const mensaje = document.getElementById("mensaje");
 const buscador = document.getElementById("buscador");
 
-function mostrarZapatillas() {
+// Elementos para las operaciones asíncronas
+const avisoPromocion = document.getElementById("aviso-promocion");
+const estadoCarga = document.getElementById("estado-carga");
+
+// Aviso promocional después de 5 segundos
+setTimeout(() => {
+  avisoPromocion.textContent = "¡20% OFF pagando por transferencia bancaria!";
+}, 5000);
+
+// Simulación de carga de productos
+const obtenerZapatillas = () => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const servidorDisponible = true;
+
+      servidorDisponible
+        ? resolve(zapatillasDisponibles)
+        : reject(new Error("No se pudieron cargar las zapatillas"));
+    }, 2000);
+  });
+};
+
+const mostrarZapatillas = () => {
   const textoBuscado = buscador.value.trim().toLowerCase();
 
   const lista = zapatillasDisponibles.filter((zapatilla) =>
@@ -57,11 +77,38 @@ function mostrarZapatillas() {
       </div>
     `;
   });
-}
+};
 
-mostrarZapatillas();
+// Carga asíncrona de zapatillas
+const cargarZapatillas = async () => {
+  try {
+    estadoCarga.textContent = "Cargando zapatillas...";
 
-formulario.addEventListener("submit", function (evento) {
+    zapatillasDisponibles = JSON.parse(localStorage.getItem("zapatillas")) ?? [
+      nike,
+      adidas,
+      jordan,
+    ];
+
+    const productos = await obtenerZapatillas();
+
+    mostrarZapatillas();
+
+    estadoCarga.textContent = `¡${productos.length} zapatillas cargadas correctamente!`;
+  } catch (error) {
+    estadoCarga.textContent = error.message;
+  } finally {
+    formulario.querySelector("button").disabled = false;
+    buscador.disabled = false;
+  }
+};
+
+formulario.querySelector("button").disabled = true;
+buscador.disabled = true;
+
+cargarZapatillas();
+
+formulario.addEventListener("submit", (evento) => {
   evento.preventDefault();
 
   const nombre = inputNombre.value.trim();
@@ -76,7 +123,7 @@ formulario.addEventListener("submit", function (evento) {
   mensaje.textContent = "¡Zapatilla agregada correctamente!";
 });
 
-contenedorProductos.addEventListener("click", function (evento) {
+contenedorProductos.addEventListener("click", (evento) => {
   const botonEliminar = evento.target.closest(".btn-eliminar");
 
   if (botonEliminar) {
@@ -88,4 +135,9 @@ contenedorProductos.addEventListener("click", function (evento) {
 
     mensaje.textContent = "¡Zapatilla eliminada correctamente!";
   }
+});
+
+// Evento para buscar zapatillas
+buscador.addEventListener("input", () => {
+  mostrarZapatillas();
 });
