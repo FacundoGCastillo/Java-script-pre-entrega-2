@@ -4,7 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nueve Mundos | Tienda de zapatillas</title>
+    <!-- CSS de Toastify -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+
+    <!-- CSS propio -->
     <link rel="stylesheet" href="./css/style.css" />
+
+    <!-- Librería SweetAlert2 -->
+    <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Librería Toastify -->
+    <script defer src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <!-- JavaScript propio -->
     <script defer src="./js/main.js"></script>
   </head>
   <body>
@@ -14,7 +29,7 @@
     </header>
 
     <main>
-        <p id="aviso-promocion"></p>
+      <p id="aviso-promocion"></p>
 
       <section class="seccion-formulario">
         <h2>AGREGAR ZAPATILLAS</h2>
@@ -39,8 +54,6 @@
 
           <button type="submit">Agregar producto</button>
         </form>
-
-        <p id="mensaje" aria-live="polite"></p>
       </section>
 
       <section class="seccion-productos">

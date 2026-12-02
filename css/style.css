@@ -1,4 +1,3 @@
-
 /* Estilos generales */
 * {
   margin: 0;
@@ -93,7 +92,6 @@ h2 {
   text-align: center;
   color: #90ee90;
 }
-
 
 /* Sección de zapatillas */
 .seccion-productos {
@@ -200,7 +198,6 @@ h2 {
   }
 }
 
-
 /* Footer */
 footer {
   background-color: black;
@@ -224,28 +221,32 @@ footer p {
 
 /* Aviso promocional */
 #aviso-promocion {
-    color: white;
-    background-color: #333;
-    text-align: center;
-    font-weight: bold;
-    padding: 12px;
-    margin-bottom: 20px;
+  color: white;
+  background-color: #333;
+  text-align: center;
+  font-weight: bold;
+  padding: 12px;
+  margin-bottom: 20px;
 }
 
 #aviso-promocion:empty {
-    display: none;
+  display: none;
 }
 
 /* Estado de carga de productos */
 #estado-carga {
-    color: white;
-    text-align: center;
-    font-size: 16px;
-    margin: 15px 0;
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  margin: 15px 0;
 }
 
 /* Botones deshabilitados */
 button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#estado-carga:empty {
+  display: none;
 }

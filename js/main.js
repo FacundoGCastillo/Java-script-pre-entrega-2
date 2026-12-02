@@ -1,4 +1,4 @@
-// representa las zapatillas de la tienda y permite gestionar su stock
+// Representa las zapatillas de la tienda y permite gestionar su stock
 class Zapatilla {
   constructor(nombre, marca, precio, stock) {
     this.nombre = nombre;
@@ -7,18 +7,26 @@ class Zapatilla {
     this.stock = stock;
   }
 }
-// Creación de los productos de la tienda
-const nike = new Zapatilla("Nike Air Force", "Nike", 120000, 5);
-
-const adidas = new Zapatilla("Adidas Campus", "Adidas", 150000, 8);
-
-const jordan = new Zapatilla("Jordan Retro 4", "Jordan", 250000, 3);
 
 // Array que almacena las zapatillas disponibles
-let zapatillasDisponibles = [nike, adidas, jordan];
+let zapatillasDisponibles = [];
 
 const guardarZapatillas = () => {
   localStorage.setItem("zapatillas", JSON.stringify(zapatillasDisponibles));
+};
+
+// Notificaciones mediante Toastify
+const mostrarNotificacion = (texto, tipo = "success") => {
+  Toastify({
+    text: texto,
+    duration: 3000,
+    gravity: "top",
+    position: "right",
+    close: true,
+    style: {
+      background: tipo === "success" ? "#198754" : "#dc3545",
+    },
+  }).showToast();
 };
 
 // Selección de elementos del HTML mediante el DOM
@@ -26,7 +34,6 @@ const formulario = document.getElementById("formulario-productos");
 const inputNombre = document.getElementById("nombre");
 const inputPrecio = document.getElementById("precio");
 const contenedorProductos = document.getElementById("contenedor-productos");
-const mensaje = document.getElementById("mensaje");
 const buscador = document.getElementById("buscador");
 
 // Elementos para las operaciones asíncronas
@@ -38,17 +45,17 @@ setTimeout(() => {
   avisoPromocion.textContent = "¡20% OFF pagando por transferencia bancaria!";
 }, 5000);
 
-// Simulación de carga de productos
-const obtenerZapatillas = () => {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      const servidorDisponible = true;
+// Petición de productos desde el archivo JSON
+const obtenerZapatillas = async () => {
+  const respuesta = await fetch("./data.json");
 
-      servidorDisponible
-        ? resolve(zapatillasDisponibles)
-        : reject(new Error("No se pudieron cargar las zapatillas"));
-    }, 2000);
-  });
+  if (!respuesta.ok) {
+    throw new Error("No se pudieron cargar las zapatillas");
+  }
+
+  const productos = await respuesta.json();
+
+  return productos;
 };
 
 const mostrarZapatillas = () => {
@@ -84,20 +91,20 @@ const cargarZapatillas = async () => {
   try {
     estadoCarga.textContent = "Cargando zapatillas...";
 
-    zapatillasDisponibles = JSON.parse(localStorage.getItem("zapatillas")) ?? [
-      nike,
-      adidas,
-      jordan,
-    ];
-
     const productos = await obtenerZapatillas();
+
+    zapatillasDisponibles =
+      JSON.parse(localStorage.getItem("zapatillas")) ?? productos;
 
     mostrarZapatillas();
 
-    estadoCarga.textContent = `¡${productos.length} zapatillas cargadas correctamente!`;
+    mostrarNotificacion(
+      `¡${zapatillasDisponibles.length} zapatillas cargadas correctamente!`,
+    );
   } catch (error) {
-    estadoCarga.textContent = error.message;
+    mostrarNotificacion(error.message, "error");
   } finally {
+    estadoCarga.textContent = "";
     formulario.querySelector("button").disabled = false;
     buscador.disabled = false;
   }
@@ -120,20 +127,34 @@ formulario.addEventListener("submit", (evento) => {
   mostrarZapatillas();
 
   formulario.reset();
-  mensaje.textContent = "¡Zapatilla agregada correctamente!";
+  mostrarNotificacion("¡Zapatilla agregada correctamente!");
 });
 
-contenedorProductos.addEventListener("click", (evento) => {
+// Evento para eliminar zapatillas
+contenedorProductos.addEventListener("click", async (evento) => {
   const botonEliminar = evento.target.closest(".btn-eliminar");
 
   if (botonEliminar) {
     const indice = Number(botonEliminar.dataset.indice);
 
-    zapatillasDisponibles.splice(indice, 1);
-    guardarZapatillas();
-    mostrarZapatillas();
+    const resultado = await Swal.fire({
+      title: "¿Eliminar zapatilla?",
+      text: "Esta acción no se puede deshacer",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#dc3545",
+      cancelButtonColor: "#333333",
+      confirmButtonText: "Sí, eliminar",
+      cancelButtonText: "Cancelar",
+    });
 
-    mensaje.textContent = "¡Zapatilla eliminada correctamente!";
+    if (resultado.isConfirmed) {
+      zapatillasDisponibles.splice(indice, 1);
+      guardarZapatillas();
+      mostrarZapatillas();
+
+      mostrarNotificacion("¡Zapatilla eliminada correctamente!");
+    }
   }
 });
 

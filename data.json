@@ -1,0 +1,20 @@
+[
+    {
+        "nombre": "Nike Air Force",
+        "marca": "Nike",
+        "precio": 120000,
+        "stock": 5
+    },
+    {
+        "nombre": "Adidas Campus",
+        "marca": "Adidas",
+        "precio": 150000,
+        "stock": 8
+    },
+    {
+        "nombre": "Jordan Retro 4",
+        "marca": "Jordan",
+        "precio": 250000,
+        "stock": 3
+    }
+]
