@@ -143,6 +143,21 @@ h2 {
   margin-top: 10px;
 }
 
+/* Botón editar */
+.btn-editar {
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-editar:hover {
+  background-color: #aaa;
+}
+
 .btn-eliminar:hover {
   background-color: #e53935;
 }
@@ -172,16 +187,6 @@ h2 {
     padding: 20px;
   }
 
-  h1 {
-    font-size: 2rem;
-  }
-
-  h2 {
-    font-size: 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
   .logo {
     height: 220px;
     object-fit: cover;
@@ -198,8 +203,11 @@ h2 {
     letter-spacing: 2px;
     text-shadow: 2px 2px 5px black;
   }
-}
 
+  h2 {
+    font-size: 1.5rem;
+  }
+}
 
 /* Footer */
 footer {

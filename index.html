@@ -35,7 +35,21 @@
             required
           />
 
+          <label for="marca">Marca</label>
+          <input type="text" id="marca" placeholder="Ej: Nike" required />
+
+          <label for="stock">Cantidad de unidades</label>
+          <input
+            type="number"
+            id="stock"
+            placeholder="Ej: 5"
+            min="0"
+            step="1"
+            required
+          />
+
           <button type="submit">Agregar producto</button>
+          <button type="button" id="cancelar-edicion" hidden> Cancelar edición </button>
         </form>
 
         <p id="mensaje" aria-live="polite"></p>
