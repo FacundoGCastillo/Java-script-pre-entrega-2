@@ -4,13 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nueve Mundos | Tienda de zapatillas</title>
+    <!-- Librerías externas -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+
+    <!-- Estilos propios -->
     <link rel="stylesheet" href="./css/style.css" />
-    <script defer src="./js/main.js"></script>
+
+    <!-- JavaScript de las librerías -->
+    <script defer src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- JavaScript propio -->
+<script defer src="./js/productos.js"></script>
+<script defer src="./js/main.js"></script>
+<script defer src="./js/carrito.js"></script>
   </head>
   <body>
     <header>
-      <img class="logo" src="./img/banner.jpeg" alt="Banner Nueve Mundos" />
+      <img class="logo" src="./assets/banner.jpeg" alt="Banner Nueve Mundos" />
       <h1>NUEVE MUNDOS</h1>
+
+      <nav class="navegacion">
+        <a href="./pages/carrito.html" class="enlace-carrito"> Mi carrito </a>
+      </nav>
     </header>
 
     <main>
@@ -49,7 +68,9 @@
           />
 
           <button type="submit">Agregar producto</button>
-          <button type="button" id="cancelar-edicion" hidden> Cancelar edición </button>
+          <button type="button" id="cancelar-edicion" hidden>
+            Cancelar edición
+          </button>
         </form>
 
         <p id="mensaje" aria-live="polite"></p>
@@ -70,7 +91,7 @@
     </main>
 
     <footer>
-      <img src="./img/nmundos.png" alt="Logo Nueve Mundos" />
+      <img src="./assets/nmundos.png" alt="Logo Nueve Mundos" />
       <p>TU ESTILO TU MUNDO</p>
     </footer>
   </body>

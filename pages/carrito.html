@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito de compras | Nueve Mundos</title>
+
+    <!-- Librerías externas -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <!-- JavaScript de las librerías -->
+    <script defer src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- JavaScript propio -->
+    <script defer src="../js/productos.js"></script>
+    <script defer src="../js/carrito.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <img class="logo" src="../assets/banner.jpeg" alt="Banner Nueve Mundos" />
+      <h1>NUEVE MUNDOS</h1>
+
+      <nav class="navegacion">
+        <a href="../index.html">Volver a la tienda</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="seccion-carrito">
+        <h2>CARRITO DE COMPRAS</h2>
+
+        <div id="contenedor-carrito"></div>
+
+        <p id="total-carrito">Total: $0</p>
+        <div class="medios-pago">
+          <label for="medio-pago">Seleccioná el medio de pago</label>
+
+          <select id="medio-pago">
+            <option value="transferencia">Transferencia (20% OFF)</option>
+            <option value="tarjeta">Tarjeta (3 cuotas sin interés)</option>
+          </select>
+
+          <p id="detalle-pago"></p>
+        </div>
+
+        <button id="vaciar-carrito" type="button">Vaciar carrito</button>
+
+        <button id="confirmar-compra" type="button">Confirmar compra</button>
+      </section>
+    </main>
+
+    <footer>
+      <img src="../assets/nmundos.png" alt="Logo Nueve Mundos" />
+      <p>TU ESTILO TU MUNDO</p>
+    </footer>
+  </body>
+</html>

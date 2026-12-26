@@ -1,0 +1,23 @@
+[
+  {
+    "id": "nike-air-force",
+    "nombre": "Nike Air Force",
+    "marca": "Nike",
+    "precio": 120000,
+    "stock": 5
+  },
+  {
+    "id": "adidas-campus",
+    "nombre": "Adidas Campus",
+    "marca": "Adidas",
+    "precio": 150000,
+    "stock": 8
+  },
+  {
+    "id": "jordan-retro-4",
+    "nombre": "Jordan Retro 4",
+    "marca": "Jordan",
+    "precio": 250000,
+    "stock": 3
+  }
+]

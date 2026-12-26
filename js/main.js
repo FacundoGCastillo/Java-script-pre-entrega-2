@@ -1,34 +1,3 @@
-// representa las zapatillas de la tienda y permite gestionar su stock
-class Zapatilla {
-  constructor(nombre, marca, precio, stock) {
-    this.id = crypto.randomUUID();
-    this.nombre = nombre;
-    this.marca = marca;
-    this.precio = precio;
-    this.stock = stock;
-  }
-}
-// Creación de los productos de la tienda
-const nike = new Zapatilla("Nike Air Force", "Nike", 120000, 5);
-
-const adidas = new Zapatilla("Adidas Campus", "Adidas", 150000, 8);
-
-const jordan = new Zapatilla("Jordan Retro 4", "Jordan", 250000, 3);
-
-// Array que almacena las zapatillas disponibles
-const zapatillasDisponibles = JSON.parse(
-  localStorage.getItem("zapatillas"),
-) ?? [nike, adidas, jordan];
-
-function guardarZapatillas() {
-  localStorage.setItem("zapatillas", JSON.stringify(zapatillasDisponibles));
-}
-
-zapatillasDisponibles.forEach((zapatilla) => {
-  zapatilla.id = zapatilla.id ?? crypto.randomUUID();
-});
-
-guardarZapatillas();
 
 // Selección de elementos del HTML mediante el DOM
 const formulario = document.getElementById("formulario-productos");
@@ -69,6 +38,7 @@ function mostrarZapatillas() {
       <p class="estado"></p>
       <button class="btn-editar" id="editar-${id}">Editar</button>
       <button class="btn-eliminar" id="eliminar-${id}">Eliminar</button>
+      <button class="btn-carrito" id="comprar-${id}" ${stock === 0 ? "disabled" : ""}> Agregar al carrito</button>
     `;
 
     articulo.querySelector("h3").textContent = nombre;
@@ -89,10 +59,49 @@ function mostrarZapatillas() {
     botonEditar.addEventListener("click", () => {
       editarZapatilla(id);
     });
+    const botonCarrito = document.getElementById(`comprar-${id}`);
+
+    botonCarrito.addEventListener("click", () => {
+      agregarAlCarrito(id);
+    });
   });
 }
 
-mostrarZapatillas();
+// Carga inicial de las zapatillas
+async function cargarZapatillas() {
+  let cargaCorrecta = false;
+
+  formulario.querySelector("button").disabled = true;
+  buscador.disabled = true;
+
+  try {
+    mensaje.textContent = "Cargando zapatillas...";
+
+    const productos = await obtenerZapatillas();
+
+    zapatillasDisponibles =
+      JSON.parse(localStorage.getItem("zapatillas")) ?? productos;
+
+    zapatillasDisponibles.forEach((zapatilla) => {
+      zapatilla.id = zapatilla.id ?? crypto.randomUUID();
+    });
+
+    guardarZapatillas();
+    mostrarZapatillas();
+
+    mensaje.textContent = "";
+    mostrarNotificacion("¡Zapatillas cargadas correctamente!");
+    cargaCorrecta = true;
+  } catch (error) {
+    mensaje.textContent = error.message;
+    mostrarNotificacion(error.message, "error");
+  } finally {
+    formulario.querySelector("button").disabled = !cargaCorrecta;
+    buscador.disabled = !cargaCorrecta;
+  }
+}
+
+cargarZapatillas();
 
 formulario.addEventListener("submit", (evento) => {
   evento.preventDefault();
@@ -107,7 +116,7 @@ formulario.addEventListener("submit", (evento) => {
 
     zapatillasDisponibles.push(nuevaZapatilla);
 
-    mensaje.textContent = "¡Zapatilla agregada correctamente!";
+    mostrarNotificacion("¡Zapatilla agregada correctamente!");
   } else {
     const zapatilla = zapatillasDisponibles.find(
       (zapatilla) => zapatilla.id === idEdicion,
@@ -119,9 +128,9 @@ formulario.addEventListener("submit", (evento) => {
       zapatilla.precio = precio;
       zapatilla.stock = stock;
 
-      mensaje.textContent = "¡Zapatilla modificada correctamente!";
+      mostrarNotificacion("¡Zapatilla modificada correctamente!");
     } else {
-      mensaje.textContent = "La zapatilla ya no existe";
+      mostrarNotificacion("La zapatilla ya no existe", "error");
     }
   }
 
@@ -135,10 +144,25 @@ formulario.addEventListener("submit", (evento) => {
 });
 
 // Función para eliminar una zapatilla
-function eliminarZapatilla(id) {
+async function eliminarZapatilla(id) {
   const indice = zapatillasDisponibles.findIndex(
     (zapatilla) => zapatilla.id === id,
   );
+
+  const resultado = await Swal.fire({
+    title: "¿Eliminar zapatilla?",
+    text: "Esta acción no se puede deshacer",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#dc3545",
+    cancelButtonColor: "#333333",
+    confirmButtonText: "Sí, eliminar",
+    cancelButtonText: "Cancelar",
+  });
+
+  if (!resultado.isConfirmed) {
+    return;
+  }
 
   if (indice !== -1) {
     zapatillasDisponibles.splice(indice, 1);
@@ -153,7 +177,7 @@ function eliminarZapatilla(id) {
     guardarZapatillas();
     mostrarZapatillas();
 
-    mensaje.textContent = "¡Zapatilla eliminada correctamente!";
+    mostrarNotificacion("¡Zapatilla eliminada correctamente!");
   }
 }
 
